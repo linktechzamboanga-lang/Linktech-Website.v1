@@ -1,0 +1,234 @@
+
+/* =================================
+   FLITS SPECIALIST CONTACT SECTION
+   Flat Design + Swiss Style
+================================= */
+
+.flits-contact-section {
+    width: 100%;
+    padding: 55px 18px;
+    background: #f5faff;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.flits-contact-section * {
+    box-sizing: border-box;
+}
+
+.flits-contact-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.flits-contact-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.flits-contact-label {
+    display: inline-block;
+    color: #1683d8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.flits-contact-header h2 {
+    color: #172b40;
+    font-size: clamp(23px, 4vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.flits-contact-header p {
+    max-width: 580px;
+    margin: 0 auto;
+    color: #687b8d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CONTACT CARD */
+
+.flits-contact-card {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dceaf5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* CARD HEADER */
+
+.flits-contact-card-header {
+    padding: 24px 28px;
+    border-bottom: 1px solid #e5edf5;
+    background: #ffffff;
+}
+
+.flits-contact-card-header h3 {
+    color: #172b40;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.flits-contact-card-header p {
+    color: #7a8998;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.flits-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    padding: 28px;
+}
+
+.flits-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.flits-form-group label {
+    color: #263d52;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.flits-form-group input,
+.flits-form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d6e2ec;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #263d52;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.flits-form-group input {
+    min-height: 46px;
+}
+
+.flits-form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.flits-form-group input::placeholder,
+.flits-form-group textarea::placeholder {
+    color: #a0afbd;
+}
+
+.flits-form-group input:focus,
+.flits-form-group textarea:focus {
+    border-color: #1683d8;
+}
+
+.flits-form-group input:focus-visible,
+.flits-form-group textarea:focus-visible {
+    outline: 2px solid #b9ddf8;
+    outline-offset: 2px;
+}
+
+/* SEND BUTTON */
+
+.flits-send-btn {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 20px;
+    border: 1px solid #1683d8;
+    border-radius: 7px;
+
+    background: #1683d8;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.flits-send-btn:hover {
+    background: #086bb8;
+    border-color: #086bb8;
+}
+
+.flits-send-btn:focus-visible {
+    outline: 3px solid #b9ddf8;
+    outline-offset: 3px;
+}
+
+.flits-send-btn:active {
+    background: #075b9c;
+}
+
+/* PRIVACY NOTE */
+
+.flits-contact-note {
+    margin: -5px 0 0;
+    text-align: center;
+    color: #8493a1;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .flits-contact-section {
+        padding: 38px 14px;
+    }
+
+    .flits-contact-header {
+        margin-bottom: 23px;
+    }
+
+    .flits-contact-card {
+        border-radius: 9px;
+    }
+
+    .flits-contact-card-header {
+        padding: 20px;
+    }
+
+    .flits-contact-form {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .flits-form-group input {
+        min-height: 45px;
+    }
+
+    .flits-send-btn {
+        min-height: 46px;
+    }
+}
