@@ -1,141 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-adsense-account" content="ca-pub-6474337076207412">
-<title>
-Contact 
-</title>
+<link rel="stylesheet" href="css/contact.css">
 
-<link rel="icon" href="images/LinkTech-logo.png">
-      
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "9b1ef283-0e64-48ca-9a33-679538cb1596",
-    });
-  });
-</script>
+<section class="flits-contact-section" id="contact">
+  <div class="flits-contact-container">
 
-<link rel="stylesheet" href="css/navigation.css">
-<link rel="stylesheet" href="css/season.css">
-      <link rel="stylesheet" href="css/shop.css">
-<link rel="stylesheet" href="css/about.css">
-        <link rel="stylesheet" href="css/member.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6474337076207412" crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-
-<!-- Google Identity Services -->
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-
-<meta name="theme-color" content="#050a19">
-
-<meta name="description" content="FLITS Customer Support Portal - Freelance IT Specialist Zamboanga">
-
-<link rel="stylesheet" href="css/flits-design-system.css">
-</head>
-
-<body>
-<iframe src="season/Christmas.html" class="seasonal-background" title="Christmas Animation" aria-hidden="true">
-</iframe>
-
-<!-- ==========================================
-     HEADER
-========================================== -->
-
-<header class="site-header">
-  <a class="logo" href="index.html">
-    <img src="images/LinkTech-logo.png" alt="FLITS logo">
-    <span>
-      <b>Flit Specialist</b>
-      <small>Freelance IT Specialist</small>
-    </span>
-  </a>
-</header>
-<!-- SIDE PANEL ARROW -->
-<button class="lt-side-trigger" id="ltSideTrigger" aria-label="Open navigation" aria-expanded="false">
-    ❯
-</button>
-<!-- SIDE NAVIGATION -->
-<aside class="lt-side-panel" id="ltSidePanel">
-
-    <div class="lt-side-header">
-        <h2>Flit Specialist</h2>
-        <button id="ltSideClose" aria-label="Close navigation">
-              ✕
-        </button>
+    <div class="flits-contact-header">
+      <span class="flits-contact-label">GET IN TOUCH</span>
+      <h2>Contact FLIT Specialist</h2>
+      <p>
+        Have a question or need IT assistance?
+        Send us your inquiry. Our team will get back to you.
+      </p>
     </div>
 
-    <nav class="lt-side-links">
-        <a href="index.html">
-            Home
-        </a>
-        <a href="download.html">
-            Download
-        </a>
-            <a href="Shop.html">
-            Shop
-            </a>
-        <a href="services.html">
-            Services
-        </a>
-      <a href="contact.html">
-            Contact Us
-      </a>
-          <a href="privacy-policy.html">
-            Privacy Policy 
-          </a>
-        <a href="about.html">
-            About
-        </a>
-<a href="member.html" class="nav-current">IT Community</a>
-    </nav>
-</aside>
+    <div class="flits-contact-card">
 
+      <div class="flits-contact-card-header">
+        <h3>Send Us a Message</h3>
+        <p>Complete the form below to contact our team.</p>
+      </div>
 
-<!-- ==========================================
-     HERO
-========================================== -->
-<main>
-<section class="member-hero">
-    <div class="hero-inner">
-  <span class="eyebrow">GET IN TOUCH WITH FLITS</span>
-  <h1>Let's Connect and <span>Work Together</span></h1>
-  <p>Have questions or need IT assistance? Contact FLITS for computer repairs, technical support, CCTV installation, website services, and other technology solutions.</p>
+      <form
+        class="flits-contact-form"
+        action="https://formsubmit.co/villafloresruss197@gmail.com"
+        method="POST">
+
+        <input type="hidden"
+          name="_cc"
+          value="linktechzamboanga@gmail.com">
+
+        <input type="hidden"
+          name="_subject"
+          value="New Customer Inquiry - FLITS Specialist">
+
+        <input type="hidden"
+          name="_template"
+          value="table">
+
+        <input type="hidden"
+          name="_captcha"
+          value="true">
+
+        <div class="flits-form-group">
+          <label for="flits-name">Full Name</label>
+          <input
+            type="text"
+            id="flits-name"
+            name="name"
+            placeholder="Enter your full name"
+            required>
+        </div>
+
+        <div class="flits-form-group">
+          <label for="flits-email">Email Address</label>
+          <input
+            type="email"
+            id="flits-email"
+            name="email"
+            placeholder="Enter your email address"
+            required>
+        </div>
+
+        <div class="flits-form-group">
+          <label for="flits-subject">Subject</label>
+          <input
+            type="text"
+            id="flits-subject"
+            name="subject"
+            placeholder="What is your inquiry about?"
+            required>
+        </div>
+
+        <div class="flits-form-group">
+          <label for="flits-message">Your Message</label>
+          <textarea
+            id="flits-message"
+            name="message"
+            rows="6"
+            placeholder="Write your message here..."
+            required></textarea>
+        </div>
+
+        <button type="submit" class="flits-send-btn">
+          <span>Send Message</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p class="flits-contact-note">
+          Your information will be used only to respond
+          to your inquiry.
+        </p>
+
+      </form>
+    </div>
+
+  </div>
 </section>
-      
-
-
-<section class="intro">
-    <h3>📧 Email Us</h3>
-    <p>support@lintechzamboanga.solutions</p>
-<br>
-    <h3>📍 Our Location</h3>
-    <p>Zamboanga City, Philippines</p>
-    </section>
-<br>
-<br>
-
-<br>
-
-<br>
-
-<br>
-<br>
-<br>
-
-<br>
-
-
-</main>
-<footer>
-    <p>
-        © 2026 FLITS Freelance IT Specialist Zamboanga | All Rights Reserved
-    </p>
-</footer>
-      <script src="js/navigation.js"></script>
-</body>
-</html>
