@@ -104,45 +104,72 @@ fbq('track', 'PageView');
 </header>
 
 
-<!-- SIDE PANEL ARROW -->
-<button class="lt-side-trigger" id="ltSideTrigger" aria-label="Open navigation" aria-expanded="false">
-    ❯
-</button>
-<!-- SIDE NAVIGATION -->
-<aside class="lt-side-panel" id="ltSidePanel">
+    <!-- MOBILE / SIDE NAVIGATION TRIGGER -->
+    <button
+        class="lt-side-trigger"
+        id="ltSideTrigger"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="ltSidePanel">
 
-    <div class="lt-side-header">
-        <h2>Flit Specialist</h2>
-        <button id="ltSideClose" aria-label="Close navigation">
-            ✕
-        </button>
-    </div>
+        <i class="fa-solid fa-chevron-right"></i>
 
-    <nav class="lt-side-links">
-        <a href="index.html">
-            Home
-        </a>
-        <a href="download.html">
-            Download
-        </a>
-            <a href="Shop.html">
-            Shop
+    </button>
+
+
+    <!-- SIDE NAVIGATION -->
+    <aside class="lt-side-panel" id="ltSidePanel">
+
+        <div class="lt-side-header">
+
+            <h2>Flit Specialist</h2>
+
+            <button
+                id="ltSideClose"
+                aria-label="Close navigation">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <nav class="lt-side-links" aria-label="Main navigation">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
             </a>
-        <a href="services.html">
-            Services
-        </a>
-      <a href="contact.html">
-            Contact Us
-      </a>
-          <a href="privacy-policy.html">
-            Privacy Policy 
-          </a>
-        <a href="about.html">
-            About
-        </a>
-<a href="member.html" class="nav-current">IT Community</a>
-    </nav>
-</aside>
+
+            <a href="download.html">
+                <i class="fa-solid fa-download"></i>
+                Download
+            </a>
+
+            <a href="Shop.html">
+                <i class="fa-solid fa-store"></i>
+                Shop
+            </a>
+
+            <a href="privacy-policy.html">
+                <i class="fa-solid fa-shield-halved"></i>
+                Privacy Policy
+            </a>
+
+            <a href="about.html">
+                <i class="fa-solid fa-circle-info"></i>
+                About
+            </a>
+
+            <a href="member.html">
+                <i class="fa-solid fa-users"></i>
+                IT Community
+            </a>
+
+        </nav>
+
+    </aside>
 
 
   
