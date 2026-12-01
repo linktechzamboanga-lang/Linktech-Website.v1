@@ -387,7 +387,11 @@ ctx.restore();
       p.processed = canvas.toDataURL("image/png");
       p.width = canvas.width;
       p.height = canvas.height;
-      p.size = dimensionsInches();
+      const baseSize = dimensionsInches();
+      p.baseSize = baseSize;
+      p.size = p.edit.rotation % 180 !== 0
+        ? [baseSize[1], baseSize[0]]
+        : baseSize;
 
       renderQueue();
 
@@ -422,6 +426,7 @@ ctx.restore();
     const root = $("photoQueue");
 
     root.innerHTML = "";
+    $("photoCount").textContent = `${state.photos.length} photo${state.photos.length === 1 ? "" : "s"}`;
 
     if (!state.photos.length) {
       root.innerHTML =
@@ -551,8 +556,13 @@ ctx.restore();
   }
 
   async function addFiles(files) {
-    for (const file of files) {
-      if (!file.type.startsWith("image/")) continue;
+    const imageFiles = files.filter(file => file.type.startsWith("image/"));
+    if (!imageFiles.length) {
+      alert("Please choose JPG, PNG, WebP, or another supported image file.");
+      return;
+    }
+
+    for (const file of imageFiles) {
 
       try {
         const src = await readFile(file);
@@ -565,8 +575,9 @@ ctx.restore();
           width: 0,
           height: 0,
           size: dimensionsInches(),
+          baseSize: dimensionsInches(),
           selected: true,
-          copies: Number($("copies").value) || 12,
+          copies: Number($("copies").value) || 1,
           edit: { ...DEFAULT_EDIT }
         });
 
@@ -585,6 +596,7 @@ ctx.restore();
     syncPhotoSelect();
     renderQueue();
     updateSelectionSummary();
+    $("layoutSummary").textContent = `${state.photos.length} photo(s) in this project. Select the photos you want, then build your print preview.`;
   }
 
   function removePhoto(id) {
@@ -654,11 +666,12 @@ ctx.restore();
 
     p.edit = { ...edit };
 
-    const size = p.id === state.activeId
+    const baseSize = p.id === state.activeId
       ? dimensionsInches()
-      : getPhotoSize(p);
+      : (Array.isArray(p.baseSize) ? p.baseSize : (Array.isArray(p.size) ? p.size : dimensionsInches()));
+    p.baseSize = baseSize;
 
-    const [w, h] = targetPixels(size);
+    const [w, h] = targetPixels(baseSize);
 
     const canvas = await makeProcessedCanvas(
       p,
@@ -670,7 +683,9 @@ ctx.restore();
     p.processed = canvas.toDataURL("image/png");
     p.width = canvas.width;
     p.height = canvas.height;
-    p.size = size;
+    p.size = edit.rotation % 180 !== 0
+      ? [baseSize[1], baseSize[0]]
+      : baseSize;
 
     return p;
   }
@@ -712,13 +727,15 @@ ctx.restore();
       const gap =
         clamp($("gap").value, 0, 30) / 25.4;
 
+      // 0 means automatically use the maximum number of columns
+      // that can fit at the selected photo size and paper width.
       const requestedColumns = Math.floor(
-        clamp($("columns").value, 1, 12)
+        clamp($("columns").value, 0, 12)
       );
 
       const fit = $("fitMode").value === "fit";
 
-      const dpi = 150;
+      const dpi = 300;
 
       const entries = [];
 
@@ -770,10 +787,9 @@ ctx.restore();
         )
       );
 
-      const columns = Math.min(
-        requestedColumns,
-        maxColumns
-      );
+      const columns = requestedColumns === 0
+        ? maxColumns
+        : Math.min(requestedColumns, maxColumns);
 
       const cellW = maxPhotoW;
       const cellH = maxPhotoH;
@@ -972,7 +988,7 @@ ctx.restore();
       $("layoutSummary").textContent =
         `${photos.length} selected photo(s) · ` +
         `${totalCopies} total copies · ` +
-        `${columns} columns · ` +
+        `${columns} columns${requestedColumns === 0 ? " (auto-fit)" : ""} · ` +
         `${totalPages} page(s) · ` +
         `Paper ${round(paperW, 2)} × ${round(paperH, 2)} in.`;
 
@@ -1116,6 +1132,59 @@ ctx.restore();
   }
 
   // ==========================================
+  // EXPORT PRINT LAYOUT AS PDF
+  // ==========================================
+
+  function exportPDF() {
+    if (!state.pageCanvases.length) {
+      alert("Build the print preview before exporting your PDF.");
+      return;
+    }
+
+    const JsPDF = window.jspdf && window.jspdf.jsPDF;
+    if (!JsPDF) {
+      alert("The PDF export library could not be loaded. Please check your connection and try again.");
+      return;
+    }
+
+    try {
+      const first = state.pageCanvases[0];
+      const orientation = first.widthIn > first.heightIn ? "landscape" : "portrait";
+      const pdf = new JsPDF({
+        orientation,
+        unit: "in",
+        format: [first.widthIn, first.heightIn],
+        compress: true
+      });
+
+      state.pageCanvases.forEach((item, index) => {
+        if (index > 0) {
+          const pageOrientation = item.widthIn > item.heightIn ? "landscape" : "portrait";
+          pdf.addPage([item.widthIn, item.heightIn], pageOrientation);
+        }
+
+        // JPEG keeps multi-page print files reasonably small.
+        const imageData = item.canvas.toDataURL("image/jpeg", 0.94);
+        pdf.addImage(
+          imageData,
+          "JPEG",
+          0,
+          0,
+          item.widthIn,
+          item.heightIn,
+          undefined,
+          "FAST"
+        );
+      });
+
+      pdf.save("FLITS-Professional-Photo-Layout.pdf");
+    } catch (error) {
+      console.error(error);
+      alert("Unable to create the PDF. Try reducing the number of photos per project or page.");
+    }
+  }
+
+  // ==========================================
   // EXPORT SINGLE PHOTO
   // ==========================================
 
@@ -1185,8 +1254,8 @@ ctx.restore();
 
   function exportProject() {
     const payload = {
-      app: "LinkTech Professional Photo Resize",
-      version: 2,
+      app: "FLITS Professional Photo Resize",
+      version: 3,
 
       photos: state.photos,
 
@@ -1257,6 +1326,9 @@ ctx.restore();
           size: Array.isArray(p.size)
             ? p.size
             : [2, 2],
+          baseSize: Array.isArray(p.baseSize)
+            ? p.baseSize
+            : (Array.isArray(p.size) ? p.size : [2, 2]),
 
           edit: {
             ...DEFAULT_EDIT,
@@ -1664,6 +1736,7 @@ ctx.restore();
   $("addAllBtn").addEventListener("click", printAllPhotosOnce);
 
   $("printBtn").addEventListener("click", preparePrint);
+  $("exportPdfBtn").addEventListener("click", exportPDF);
 
   // Paper settings.
   $("paperSize").addEventListener("change", () => {
