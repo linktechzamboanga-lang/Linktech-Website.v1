@@ -19,3 +19,5 @@
 .crop-handle.sw{left:-7px;bottom:-7px;cursor:nesw-resize}.crop-handle.w{left:-7px;top:50%;transform:translateY(-50%);cursor:ew-resize}
 .cropper-empty{padding:24px 10px;text-align:center;color:#70839a;font-size:11px}
 @media(max-width:760px){.cropper-stage>img{max-height:300px}.crop-handle{width:19px;height:19px;border-radius:6px}.cropper-wrap{padding:6px}}
+
+.photo-count{display:inline-flex;align-items:center;margin-left:7px;padding:4px 8px;border-radius:20px;background:#eaf5ff;color:#087cf0;font-size:10px;font-weight:700;vertical-align:middle}.layout-buttons #exportPdfBtn{border-color:#b8d9fb;color:#1268b8}
